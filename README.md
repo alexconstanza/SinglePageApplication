@@ -191,18 +191,6 @@ npm run dev
 | `npm run build` | Compila la aplicación optimizada en la carpeta `dist/`. |
 | `npm run preview` | Sirve localmente la compilación de producción (`dist/`) para verificación previa al despliegue. |
 
----
-
-## Despliegue en producción
-
-El proyecto está preconfigurado para evitar errores `404` al recargar rutas del lado del cliente (`/biblioteca`, `/agregar`):
-
-### Netlify
-- **Con GitHub**: conecta el repositorio en Netlify; [`netlify.toml`](netlify.toml) define automáticamente `command = "npm run build"`, `publish = "dist"` y la redirección `/* -> /index.html (200)`.
-- **Con Netlify Drop**: ejecuta `npm run build` y arrastra únicamente la carpeta `dist/` en [app.netlify.com/drop](https://app.netlify.com/drop). La carpeta `dist/` ya incluye `index.html`, `_redirects`, `favicon.svg` y `assets/`.
-
-### Vercel
-- Importa el repositorio en Vercel; [`vercel.json`](vercel.json) reescribe todas las rutas hacia `/index.html`.
 
 ---
 
