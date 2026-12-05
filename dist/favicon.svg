@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kodigo Music">
+  <defs>
+    <linearGradient id="km-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1ed760" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0d1117" />
+  <circle cx="32" cy="32" r="22" fill="url(#km-grad)" opacity="0.18" />
+  <path
+    d="M25 41V22.5c0-1.1.8-2 1.9-2.2l16-3.1c1.3-.2 2.5.8 2.5 2.1v17.2"
+    fill="none"
+    stroke="url(#km-grad)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="20.5" cy="42.5" r="5.5" fill="#1ed760" />
+  <circle cx="39.9" cy="38.5" r="5.5" fill="#818cf8" />
+</svg>
