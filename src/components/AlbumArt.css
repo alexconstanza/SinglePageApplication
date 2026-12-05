@@ -1,0 +1,115 @@
+.album-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  inline-size: 100%;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--cover-from), var(--cover-via) 52%, var(--cover-to));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.album-art--sm {
+  inline-size: 3.1rem;
+  border-radius: 0.55rem;
+}
+
+.album-art--md {
+  inline-size: 100%;
+}
+
+.album-art--lg {
+  inline-size: clamp(7rem, 22vw, 11rem);
+  border-radius: 1.15rem;
+}
+
+.album-art__glow {
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.28), transparent 55%);
+  pointer-events: none;
+}
+
+.album-art__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(10, 14, 20, 0.28);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.album-art__icon {
+  inline-size: 58%;
+  block-size: 58%;
+}
+
+.album-art.is-playing .album-art__disc {
+  animation: spinDisc 9s linear infinite;
+}
+
+.album-art__bars {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-end: 0.65rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  block-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.album-art--sm .album-art__bars {
+  display: none;
+}
+
+.album-art.is-playing .album-art__bars {
+  opacity: 1;
+}
+
+.album-art__bars span {
+  inline-size: 3px;
+  block-size: 40%;
+  border-radius: 999px;
+  background-color: var(--cover-accent, #ffffff);
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.album-art__bars span:nth-child(2) {
+  animation-delay: 0.2s;
+  block-size: 85%;
+}
+
+.album-art__bars span:nth-child(3) {
+  animation-delay: 0.4s;
+  block-size: 60%;
+}
+
+.album-art__bars span:nth-child(4) {
+  animation-delay: 0.15s;
+  block-size: 95%;
+}
+
+@keyframes spinDisc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqPulse {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
